@@ -196,17 +196,8 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 
 .condicoes{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:52px}
 
-.horarios{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.botao{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:12px 22px;border-radius:6px;border:1px solid var(--tinta);background:var(--branco);color:var(--tinta);text-decoration:none;font-size:16px;font-weight:500;line-height:1.3;transition:background .18s ease,color .18s ease,transform .18s ease}
-.botao svg{width:20px;height:20px}
-.botao small{display:block;font-size:12.5px;font-weight:400;color:var(--mudo)}
-.botao.um{background:var(--tinta);color:var(--papel)}
-.botao.um small{color:rgba(244,242,236,.6)}
-.botao:hover{transform:translateY(-1px)}
-.botao:active{transform:translateY(0)}
-.botao:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
-.horarios-nota{margin-top:14px;font-size:14px;color:var(--mudo)}
-.assina{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end;margin-top:64px;padding-top:28px;border-top:1px solid var(--tinta)}
+.secao.fecho{padding-top:52px;padding-bottom:60px}
+.assina{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
 .assina p{font-size:15px;color:var(--apoio);max-width:52ch}
 .assina p + p{margin-top:6px}
 .assina .quem{text-align:right}
@@ -235,7 +226,6 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .js .passo:not(:last-child)::after{transform:scaleX(0)}
 .js .passo.in:not(:last-child)::after{transform:scaleX(1)}
 .js .passo.in .passo-n{background:var(--tinta);color:var(--papel)}
-.horarios .botao.in:hover{transform:translateY(-1px)}
 @media (prefers-reduced-motion:reduce){.js .anima{opacity:1;transform:none;transition:none}.js .passo:not(:last-child)::after{transform:none}}
 
 @media (max-width:860px){
@@ -267,7 +257,6 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
   .garantia{padding:26px 22px 28px}
   .garantia-grade{grid-template-columns:1fr;gap:26px}
   .condicoes-g{grid-template-columns:1fr}
-  .botao{width:100%}
   .assina{grid-template-columns:1fr}
   .assina .quem{text-align:left}
   .rodape{flex-direction:column}
@@ -400,7 +389,6 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
   <symbol id="i-moeda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.5-.9-1.6-1.5-2.8-1.5-1.6 0-2.8.9-2.8 2.1 0 2.8 5.8 1.5 5.8 4.4 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.5-.6-3-1.6"/><path d="M12 6v1.7M12 16.3V18"/></symbol>
   <symbol id="i-planilha" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M4 9h16M4 14.5h16M10 9v11.5"/></symbol>
   <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.4"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></symbol>
-  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.4-4.5a8.4 8.4 0 1 1 15.6-4.4z"/></symbol>
 </svg>
 <svg class="mq-sprite" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
 <symbol id="mq-pr-voltar" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
@@ -792,18 +780,10 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
   </div>
 </section>
 
-<section class="secao" id="conversa">
-  <span class="num">5</span>
-  <h2>Vamos conversar</h2>
-  <p class="lead">Para esclarecer as dúvidas e escolher a modalidade, proponho uma conversa com as duas sócias. Escolham o horário:</p>
-  <div class="horarios">
-    <a class="botao um" href="https://wa.me/5511953200864?text=Ol%C3%A1%2C%20Marcelo%21%20Li%20a%20proposta%20da%20Viva.%20Podemos%20conversar%20na%20segunda-feira%2C%2030%2F11%2C%20%C3%A0s%2016h%3F" target="_blank" rel="noopener"><svg class="i"><use href="#i-zap"/></svg><span>Segunda-feira, 30/11, às 16h</span></a>
-    <a class="botao um" href="https://wa.me/5511953200864?text=Ol%C3%A1%2C%20Marcelo%21%20Li%20a%20proposta%20da%20Viva.%20Podemos%20conversar%20na%20ter%C3%A7a-feira%2C%2001%2F12%2C%20%C3%A0s%2010h30%3F" target="_blank" rel="noopener"><svg class="i"><use href="#i-zap"/></svg><span>Terça-feira, 01/12, às 10h30</span></a>
-  </div>
-  <p class="horarios-nota">O botão abre o WhatsApp com a mensagem pronta para mim.</p>
-
+<section class="secao fecho" id="fecho">
   <div class="assina">
     <div>
+      <p>Fico à disposição para esclarecer qualquer ponto desta proposta.</p>
       <p>Marcelo Azevedo trabalha há mais de 10 anos com marketing digital e ajuda empresários a faturar e a lucrar mais.</p>
       <p>Proposta válida até 11 de dezembro de 2026.</p>
     </div>
@@ -850,8 +830,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
   filhos('.mod-lista',45,250);
   cada('.garantia',0,'zoom');
   filhos('.condicoes-g',100,200);
-  filhos('.horarios',140);
-  cada('.horarios-nota, .assina',120);
+  cada('.assina',120);
 
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -7% 0px'});
   alvos.forEach(function(el){io.observe(el);});
