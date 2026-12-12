@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ás COMPANY</title>
+<meta name="description" content="Proposta da ás COMPANY, por Marcelo Azevedo.">
+<meta property="og:title" content="Proposta | ás COMPANY">
+<meta property="og:description" content="Proposta da ás COMPANY, por Marcelo Azevedo.">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f4f2ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0e0c'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23d4ad85' font-family='Georgia'%3E%E2%99%A0%3C/text%3E%3C/svg%3E">
+<style>
+html,body{margin:0;background:#f4f2ec;color:#0d0d0d;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.aviso{display:none;max-width:34ch;margin:22vh auto 0;padding:0 24px;font-size:17px;line-height:1.55;text-align:center}
+.aviso b{display:block;margin-bottom:8px;font-weight:600}
+</style>
+</head>
+<body>
+<p class="aviso" id="aviso"></p>
+<script>
+(function(){
+  var SAL="wb2qzmU/gXPW1TPvggwm2w==",VOLTAS=300000;
+  var av=document.getElementById('aviso');
+  function aviso(t,m){av.innerHTML='<b>'+t+'</b>'+m;av.style.display='block';}
+  function naoAchou(){document.title='Página não encontrada | ás COMPANY';aviso('Página não encontrada','Confira se o endereço está igual ao que você recebeu.');}
+  function emAtualizacao(){aviso('Página em atualização','Tente de novo em alguns minutos.');}
+  if(location.protocol==='http:'&&window.isSecureContext===false){
+    var alvo='https://'+location.host+location.pathname+location.search+location.hash;
+    if(window.fetch){fetch('https://'+location.host+'/',{mode:'no-cors',cache:'no-store'}).then(function(){location.replace(alvo);},emAtualizacao);}
+    else{location.replace(alvo);}
+    return;
+  }
+  var p=location.pathname;try{p=decodeURIComponent(p);}catch(e){}
+  if(p.normalize)p=p.normalize('NFD');
+  var nome=p.replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  if(nome.length<6||!window.crypto||!crypto.subtle||!window.TextEncoder||!window.TextDecoder||!window.fetch){naoAchou();return;}
+  function bytes(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+  function hex(u){var s='';for(var i=0;i<u.length;i++)s+=(u[i]<16?'0':'')+u[i].toString(16);return s;}
+  function junta(a,b){var u=new Uint8Array(a.length+b.length);u.set(a);u.set(b,a.length);return u;}
+  var te=new TextEncoder(),bits;
+  crypto.subtle.importKey('raw',te.encode(nome),'PBKDF2',false,['deriveBits']).then(function(base){
+    return crypto.subtle.deriveBits({name:'PBKDF2',salt:bytes(SAL),iterations:VOLTAS,hash:'SHA-256'},base,256);
+  }).then(function(b){
+    bits=new Uint8Array(b);
+    return crypto.subtle.digest('SHA-256',junta(te.encode('id:'),bits));
+  }).then(function(h){
+    return fetch('/c/'+hex(new Uint8Array(h)).slice(0,24)+'.txt',{cache:'no-cache'});
+  }).then(function(r){
+    if(!r.ok)throw new Error('sem página');
+    return r.text();
+  }).then(function(t){
+    var d=bytes(t.trim());
+    return crypto.subtle.digest('SHA-256',junta(te.encode('chave:'),bits)).then(function(k){
+      return crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']);
+    }).then(function(ch){
+      return crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},ch,d.slice(12));
+    });
+  }).then(function(buf){
+    var html=new TextDecoder().decode(buf);
+    var vai=function(){document.open();document.write(html);document.close();};
+    if(document.readyState==='complete')vai();else addEventListener('load',vai);
+  }).catch(naoAchou);
+})();
+</script>
+</body>
+</html>
